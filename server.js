@@ -1,34 +1,38 @@
 import express from "express";
+import axios, { isCancel, AxiosError } from 'axios';
+import ytch from 'yt-channel-info'
 
 const app = express();
 const port = 3000;
 
-const channel = {"id": "UC_x5XG1OV2P6uZZ5FSM9Ttw", "name": "Misconduct Productions"};
+
 
 app.get("/", (req, res) => {
   res.send("Hello from the server!");
 });
 
-app.get("/youtube", async (req, res) => {
-  const id = req.query.v;
-  const apiKey = "AIzaSyAk0Ho-MN8aCRSzDiqJlF_O9dm9MM5y9Dk";
-  const url = `https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&id=${id}&key=${apiKey}`;
-  const response = await fetch(url);
-  const data = await response.json();
-  res.json(data);
-});
+app.post("/ytvideos", async (req, res) => {
+   const name = req.body.name;
+   const datePosted = "Date added to server:" + req.body.datePosted;
+   const views = "Views as of date posted:" + req.body.views;
+   const likes = req.body.likes;
+   const commentCount = req.body.commentCount;
 
-app.get("/youtube/:id", async (req, res) => {
-  const id = req.params.id;
-  const apiKey = "AIzaSyAk0Ho-MN8aCRSzDiqJlF_O9dm9MM5y9Dk";
-  const url = `https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&id=${id}&key=${apiKey}`;
-  const response = await fetch(url);
-  const data = await response.json();
-  res.json(data);
-});
 
+   const dateFormat = new Date(datePosted);
+   if (!name?.trim() || !datePosted || isNaN(dateFormat.getTime())) {
+    res.status(400).json({ error: "Name and date posted are required" });
+    return;
+   }
+
+   else if (!Number.isInteger(views) || !Number.isInteger(likes) || !Number.isInteger(commentCount)) {
+    res.status(400).json({ error: "Views, likes, and comment count must be integers" });
+    return;
+   }
+   
+   res.status(200).json({ message: "Video data received successfully" });
+});
 
 app.listen(port, () => {
   console.log(`Server running at http://localhost:${port}`);
 });
-

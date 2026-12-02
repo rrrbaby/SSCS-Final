@@ -9,9 +9,11 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "axios": "^1.21.1",
     "express": "^5.3.0",
     "gapi": "^0.0.3",
-    "vue": "^3.5.42"
+    "vue": "^3.5.42",
+    "yt-channel-info": "^3.2.1"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.8",
