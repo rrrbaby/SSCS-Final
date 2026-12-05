@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed } from "vue";
-import YTAccountCard from "./components/YTAccountCard.vue/index.js";
+import YTAccountCard from "./components/YTAccountCard.vue";
 import NewVideoForm from "./components/NewVideoForm.vue";
 import VideoCard from "./components/VideoCard.vue";
 import AppHeader from "./components/AppHeader.vue";

@@ -1,6 +1,4 @@
 import express from "express";
-import axios, { isCancel, AxiosError } from 'axios';
-import ytch from 'yt-channel-info'
 
 const app = express();
 const port = 3000;
@@ -11,7 +9,12 @@ app.get("/", (req, res) => {
   res.send("Hello from the server!");
 });
 
-app.post("/ytvideos", async (req, res) => {
+app.get("/api/videos", (req, res) => {
+  const videos = db.prepare("SELECT * FROM videos").all();
+  res.json(videos);
+});
+
+app.post("/api/videos", async (req, res) => {
    const name = req.body.name;
    const datePosted = "Date added to server:" + req.body.datePosted;
    const views = "Views as of date posted:" + req.body.views;
