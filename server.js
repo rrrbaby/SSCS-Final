@@ -3,7 +3,43 @@ import express from "express";
 const app = express();
 const port = 3000;
 
+function checkVideo (video) {
+  if (!video.name?.trim()) {
+    res.status(400).json({ error: "Name is required" });
+    return;
+   }
 
+   const allPlatforms = ["YouTube", "Instagram", "TikTok"];
+  if (!allPlatforms.includes(video.platform)) {
+    return "Platform must be YouTube, Instagram or Tiktok";
+  }
+
+   else if (!Number.isInteger(video.views) || !Number.isInteger(video.likes) || !Number.isInteger(video.comment_Count)) {
+    res.status(400).json({ error: "Views, likes, and comment count must be integers" });
+    return;
+   }
+   
+   res.status(200).json({ message: "Video data received successfully" });
+}
+
+function checkAccount (account) {
+  if (!video.name?.trim()) {
+    res.status(400).json({ error: "Name is required" });
+    return;
+   }
+
+   const allPlatforms = ["YouTube", "Instagram", "TikTok"];
+  if (!allPlatforms.includes(video.platform)) {
+    return "Platform must be YouTube, Instagram or Tiktok";
+  }
+
+   else if (!Number.isInteger(account.views) || !Number.isInteger(account.followers)) {
+    res.status(400).json({ error: "Views and followers must be integers" });
+    return;
+   }
+   
+   res.status(200).json({ message: "Video data received successfully" });
+}
 
 app.get("/", (req, res) => {
   res.send("Hello from the server!");
@@ -14,27 +50,41 @@ app.get("/api/videos", (req, res) => {
   res.json(videos);
 });
 
+app.get("/api/accounts", (req, res) => {
+  const accounts = db.prepare("SELECT * FROM accounts").all();
+  res.json(accounts);
+})
+
 app.post("/api/videos", async (req, res) => {
-   const name = req.body.name;
-   const datePosted = "Date added to server:" + req.body.datePosted;
-   const views = "Views as of date posted:" + req.body.views;
-   const likes = req.body.likes;
-   const commentCount = req.body.commentCount;
-
-
-   const dateFormat = new Date(datePosted);
-   if (!name?.trim() || !datePosted || isNaN(dateFormat.getTime())) {
-    res.status(400).json({ error: "Name and date posted are required" });
+   const video = req.body;
+   const problem = checkVideo(video);
+  if (problem) {
+    res.status(400).json({ error: problem });
     return;
-   }
+  }
 
-   else if (!Number.isInteger(views) || !Number.isInteger(likes) || !Number.isInteger(commentCount)) {
-    res.status(400).json({ error: "Views, likes, and comment count must be integers" });
-    return;
-   }
-   
-   res.status(200).json({ message: "Video data received successfully" });
+   db.prepare(
+    "INSERT INTO videos (name, platform, views, likes, comment_count) VALUES (?, ?, ?, ?, ?)"
+  ).run(video.name, video.platform, video.views, video.likes, video.comment_count);
+
+  res.status(201).json({ message: "Added " + video.name + "." });
 });
+
+app.post("/api/accounts", async (req, res) => {
+   const account = req.body;
+   const problem = checkAccount(account);
+  if (problem) {
+    res.status(400).json({ error: problem });
+    return;
+  }
+
+   db.prepare(
+    "INSERT INTO accounts (platform, name, followers, video_count, views) VALUES (?, ?, ?, ?, ?)"
+  ).run(account.platform, account.name, account.followers, account.video_count, account.views);
+
+  res.status(201).json({ message: "Added " + account.name + "." });
+});
+
 
 app.listen(port, () => {
   console.log(`Server running at http://localhost:${port}`);

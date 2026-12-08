@@ -12,5 +12,15 @@ defineProps({
 </template>
 
 <style scoped>
-/* move .card and .card.adopted here from App.vue */
-</style>
+header {
+  margin-bottom: 1.5rem;
+}
+
+h1 {
+  font-size: 2rem;
+}
+
+p {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+}</style>

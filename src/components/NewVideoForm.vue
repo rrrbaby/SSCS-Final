@@ -4,7 +4,6 @@ import { ref } from "vue";
 const newVideo = ref({
   name: "",
   platform: "Youtube",
-  datePosted: "",
   views: 0,
   likes: 0,
   commentCount: 0,
@@ -31,7 +30,7 @@ async function submit() {
     } else {
       emit("add");
       message.value = data.message;
-      newVideo.value = { name: "", platform: "Youtube", datePosted: "", views: 0, likes: 0, commentCount: 0 };
+      newVideo.value = { name: "", platform: "Youtube", views: 0, likes: 0, commentCount: 0 };
     }
   } catch (err) {
     error.value = "Couldn't reach the server. Please try again.";
@@ -52,8 +51,6 @@ async function submit() {
       </select>
     </label>
 
-    <label>Date Posted <input v-model="newVideo.datePosted" type="date" required /></label>
-
     <label>Views <input type="number" v-model.number="newVideo.views" min="0" /></label>
 
     <label>Likes <input type="number" v-model.number="newVideo.likes" min="0" /></label>
@@ -66,3 +63,50 @@ async function submit() {
     <p v-if="message" class="message">{{ message }}</p>
   </form>
   </template>
+  <style scoped>
+form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+label:has(input[type="checkbox"]) {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.4rem;
+  padding-bottom: 0.5rem;
+}
+
+label input,
+label select {
+  font-weight: normal;
+}
+
+form p {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.message {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+input[type="number"] {
+  width: 5rem;
+}
+</style>
