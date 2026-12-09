@@ -9,23 +9,6 @@ const accounts = ref([]);
 const loading = ref(false);
 const error = ref("");
 
-async function loadVideos() {
-  loading.value = true;
-  error.value = "";
-  try {
-    const response = await fetch("/api/videos");
-    if (!response.ok) {
-      throw new Error("Request failed: " + response.status);
-    }
-    videos.value = await response.json();
-  } catch (err) {
-    error.value = "Couldn't load videos. Please try again.";
-    console.log(err);
-  }
-  loading.value = false;
-}
-
-loadVideos();
 
 async function loadAccounts() {
   loading.value = true;
@@ -44,21 +27,6 @@ async function loadAccounts() {
 }
 
 loadAccounts()
-
-async function removeVideo(video) {
-  if (!confirm("Delete " + video.name + "?")) {
-    return;
-  }
-  const response = await fetch("/api/videos/" + video.id, {
-    method: "DELETE",
-  });
-  if (!response.ok) {
-    const data = await response.json();
-    alert(data.error);
-    return;
-  }
-  loadVideos();
-}
 
 async function removeAccount(account) {
   if (!confirm("Delete " + account.name + "?")) {
@@ -80,7 +48,6 @@ async function removeAccount(account) {
 <template>
     <AppHeader :total="accounts.length" />
     <NewAccountForm @add="loadAccounts" />
-    <AccountCard :accountData="accounts" />
 
     <p v-if="loading">Loading...</p>
     <p v-else-if="error" class="error">{{ error }}</p>

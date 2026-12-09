@@ -26,6 +26,21 @@ async function loadVideos() {
 }
 
 loadVideos();
+
+async function removeVideo(video) {
+  if (!confirm("Delete " + video.name + "?")) {
+    return;
+  }
+  const response = await fetch("/api/videos/" + video.id, {
+    method: "DELETE",
+  });
+  if (!response.ok) {
+    const data = await response.json();
+    alert(data.error);
+    return;
+  }
+  loadVideos();
+}
 </script>
 
 
