@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
+
 const db = new DatabaseSync("content.db");
 
 const schema = readFileSync("schema.sql", "utf8");

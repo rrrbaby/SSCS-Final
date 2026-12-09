@@ -47,6 +47,7 @@ async function removeVideo(video) {
 <template>
   <div class="card">
     <p>{{ accountData.name}}</p>
+    <p> Platform: {{ accountData.platform }}</p>
     <p>Followers: {{ accountData.followers}}</p>
     <p>Video Count: {{ accountData.video_count }}</p>
     <p>Views: {{ accountData.views }}</p>

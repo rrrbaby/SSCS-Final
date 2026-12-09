@@ -9,7 +9,7 @@ const emit = defineEmits(["remove"])
         <p>{{ videoData.name }}</p>
         <p>Views: {{ videoData.views }}</p>
         <p>Likes: {{ videoData.likes }}</p>
-        <p>Comments: {{ videoData.commentCount }}</p>
+        <p>Comments: {{ videoData.comment_count }}</p>
         <div class="actions">
             <button @click="emit('remove')">Delete</button>
         </div>

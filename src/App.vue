@@ -4,7 +4,6 @@ import AccountCard from "./components/AccountCard.vue";
 import AppHeader from "./components/AppHeader.vue";
 import NewAccountForm from "./components/NewAccountForm.vue";
 
-const videos = ref([]);
 const accounts = ref([]);
 const loading = ref(false);
 const error = ref("");
@@ -18,7 +17,7 @@ async function loadAccounts() {
     if (!response.ok) {
       throw new Error("Request failed: " + response.status);
     }
-    videos.value = await response.json();
+    accounts.value = await response.json();
   } catch (err) {
     error.value = "Couldn't load accounts. Please try again.";
     console.log(err);
@@ -54,7 +53,7 @@ async function removeAccount(account) {
     <p v-else-if="accounts.length === 0">No accounts found.</p>
     <div v-else class="grid">
       <AccountCard
-       v-for="account in Accounts"
+       v-for="account in accounts"
         :key="account.id"
         :account-data="account"
         @remove="removeAccount(account)"

@@ -8,8 +8,7 @@ app.use(express.json());
 
 function checkVideo (video) {
   if (!video.name?.trim()) {
-    res.status(400).json({ error: "Name is required" });
-    return;
+    return "Name is required";
    }
 
    const allPlatforms = ["YouTube", "Instagram", "TikTok"];
@@ -18,12 +17,11 @@ function checkVideo (video) {
   }
 
    else if (!Number.isInteger(video.views) || !Number.isInteger(video.likes) || !Number.isInteger(video.comment_count)) {
-    res.status(400).json({ error: "Views, likes, and comment count must be integers" });
-    return;
+    return "Views, likes, and comment count must be integers" };
+
+  return "Video data recieved successfully";
    }
    
-   res.status(200).json({ message: "Video data received successfully" });
-}
 
 function checkAccount (account) {
 
@@ -38,11 +36,10 @@ function checkAccount (account) {
    }
 
    else if (!Number.isInteger(account.views) || !Number.isInteger(account.followers)) {
-    res.status(400).json({ error: "Views and followers must be integers" });
-    return;
+    return "Views and followers must be integers";
    }
    
-   res.status(200).json({ message: "Video data received successfully" });
+   return "Video data received successfully"
 }
 
 

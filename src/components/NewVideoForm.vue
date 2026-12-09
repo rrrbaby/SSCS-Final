@@ -6,7 +6,7 @@ const newVideo = ref({
   platform: "YouTube",
   views: 0,
   likes: 0,
-  commentCount: 0,
+  comment_count: 0,
 });
 
 const saving = ref(false);
