@@ -3,11 +3,12 @@ import { ref } from "vue";
 
 const newVideo = ref({
   name: "",
-  platform: "Youtube",
+  platform: "YouTube",
   views: 0,
   likes: 0,
   commentCount: 0,
 });
+
 const saving = ref(false);
 const error = ref("");
 const message = ref("");

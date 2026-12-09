@@ -1,10 +1,31 @@
 <script setup>
 defineProps({ accountData: Object });
+import { ref } from 'vue';
 import VideoCard from './VideoCard.vue';
 import NewVideoForm from './NewVideoForm.vue';
 const emit = defineEmits(["remove"])
+
+const videos = ref([])
 const loading = ref(false);
 const error = ref("");
+
+async function loadVideos() {
+  loading.value = true;
+  error.value = "";
+  try {
+    const response = await fetch("/api/videos");
+    if (!response.ok) {
+      throw new Error("Request failed: " + response.status);
+    }
+    videos.value = await response.json();
+  } catch (err) {
+    error.value = "Couldn't load videos. Please try again.";
+    console.log(err);
+  }
+  loading.value = false;
+}
+
+loadVideos();
 </script>
 
 
@@ -12,24 +33,24 @@ const error = ref("");
   <div class="card">
     <p>{{ accountData.name}}</p>
     <p>Followers: {{ accountData.followers}}</p>
-    <p>Video Count: {{ accountData.videoCount }}</p>
+    <p>Video Count: {{ accountData.video_count }}</p>
     <p>Views: {{ accountData.views }}</p>
-  </div>
   <div class="actions">
     <button @click="emit('remove')">Delete</button>
   </div>
   <div class="videos">
   <p v-if="loading">Loading...</p>
   <p v-else-if="error" class="error">{{ error }}</p>
-  <p v-else-if="animals.length === 0">No animals found.</p>
+  <p v-else-if="videos.length === 0">No videos found.</p>
   <div v-else class="grid">
     <NewVideoForm @add="loadVideos" />
     <VideoCard
-      v-for="video in filteredVideos"
+      v-for="video in videos"
       :key="video.id"
       :video-data="video"
       @remove="removeVideo(video)"
     />
+  </div>
   </div>
   </div>
 </template>

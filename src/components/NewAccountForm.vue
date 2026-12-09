@@ -2,7 +2,7 @@
 import { ref } from "vue";
 
 const newAccount = ref({
-  platform: "Youtube",
+  platform: "YouTube",
   name: "",
   followers: 0,
   video_count: 0,
