@@ -31,7 +31,7 @@ async function submit() {
     } else {
       emit("add");
       message.value = data.message;
-      newVideo.value = { name: "", platform: "Youtube", views: 0, likes: 0, commentCount: 0 };
+      newVideo.value = { name: "", platform: "YouTube", views: 0, likes: 0, comment_count: 0 };
     }
   } catch (err) {
     error.value = "Couldn't reach the server. Please try again.";
@@ -46,7 +46,7 @@ async function submit() {
 
     <label>Platform
       <select v-model="newVideo.platform">
-        <option>Youtube</option>
+        <option>YouTube</option>
         <option>TikTok</option>
         <option>Instagram</option>
       </select>
@@ -56,7 +56,7 @@ async function submit() {
 
     <label>Likes <input type="number" v-model.number="newVideo.likes" min="0" /></label>
 
-    <label>Comment Count <input type="number" v-model.number="newVideo.commentCount" min="0" /></label>
+    <label>Comment Count <input type="number" v-model.number="newVideo.comment_count" min="0" /></label>
 
     <button :disabled="saving">{{ saving ? "Adding..." : "Add" }}</button>
 
@@ -65,6 +65,7 @@ async function submit() {
   </form>
   </template>
   <style scoped>
+
 form {
   display: flex;
   flex-wrap: wrap;

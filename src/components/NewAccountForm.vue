@@ -31,7 +31,7 @@ async function submit() {
     } else {
       emit("add");
       message.value = data.message;
-      newAccount.value = {platform: "Youtube", name: "", followers: 0, video_count: 0, views: 0};
+      newAccount.value = {platform: "YouTube", name: "", followers: 0, video_count: 0, views: 0};
     }
   } catch (err) {
     error.value = "Couldn't reach the server. Please try again.";
@@ -44,8 +44,8 @@ async function submit() {
 <form @submit.prevent="submit">
 
     <label>Platform
-      <select v-model="newAccount.platform">
-        <option>Youtube</option>
+      <select v-model="newAccount.platform" required>
+        <option>YouTube</option>
         <option>TikTok</option>
         <option>Instagram</option>
       </select>

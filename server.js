@@ -1,7 +1,10 @@
 import express from "express";
+import { DatabaseSync } from "node:sqlite";
 
 const app = express();
 const port = 3000;
+const db = new DatabaseSync("content.db");
+app.use(express.json());
 
 function checkVideo (video) {
   if (!video.name?.trim()) {
@@ -11,10 +14,10 @@ function checkVideo (video) {
 
    const allPlatforms = ["YouTube", "Instagram", "TikTok"];
   if (!allPlatforms.includes(video.platform)) {
-    return "Platform must be YouTube, Instagram or Tiktok";
+    return "Platform must be YouTube, Instagram or TikTok";
   }
 
-   else if (!Number.isInteger(video.views) || !Number.isInteger(video.likes) || !Number.isInteger(video.comment_Count)) {
+   else if (!Number.isInteger(video.views) || !Number.isInteger(video.likes) || !Number.isInteger(video.comment_count)) {
     res.status(400).json({ error: "Views, likes, and comment count must be integers" });
     return;
    }
@@ -23,15 +26,16 @@ function checkVideo (video) {
 }
 
 function checkAccount (account) {
-  if (!video.name?.trim()) {
+
+   const allPlatforms = ["YouTube", "Instagram", "TikTok"];
+  if (!allPlatforms.includes(account.platform)) {
+    return "Platform must be YouTube, Instagram or TikTok";
+  }
+
+  else if (!account.name?.trim()) {
     res.status(400).json({ error: "Name is required" });
     return;
    }
-
-   const allPlatforms = ["YouTube", "Instagram", "TikTok"];
-  if (!allPlatforms.includes(video.platform)) {
-    return "Platform must be YouTube, Instagram or Tiktok";
-  }
 
    else if (!Number.isInteger(account.views) || !Number.isInteger(account.followers)) {
     res.status(400).json({ error: "Views and followers must be integers" });
@@ -40,6 +44,7 @@ function checkAccount (account) {
    
    res.status(200).json({ message: "Video data received successfully" });
 }
+
 
 app.get("/", (req, res) => {
   res.send("Hello from the server!");
