@@ -43,6 +43,7 @@ async function submit() {
 <template>
 <form @submit.prevent="submit">
 
+  <h3> Add Account:</h3>
     <label>Platform
       <select v-model="newAccount.platform" required>
         <option>YouTube</option>
@@ -66,7 +67,8 @@ async function submit() {
     <p v-if="message" class="message">{{ message }}</p>
   </form>
   </template>
-  <style scoped>
+
+<style scoped>
   
 form {
   display: flex;
@@ -74,8 +76,8 @@ form {
   align-items: flex-end;
   gap: 1rem;
   padding: 1.25rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: darkgreen;
+  border: 2px solid green;
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }

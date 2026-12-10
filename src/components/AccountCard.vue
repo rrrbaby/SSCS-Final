@@ -3,17 +3,25 @@ const props = defineProps(["account"]);
 import { ref } from 'vue';
 import VideoCard from './VideoCard.vue';
 import NewVideoForm from './NewVideoForm.vue';
-const emit = defineEmits(["remove"])
+import EditAccountForm from './EditAccountForm.vue';
+
+const emit = defineEmits(["remove", "update"])
 
 const videos = ref([])
 const loading = ref(false);
 const error = ref("");
+const editing = ref(false);
+
+function saved() {
+  editing.value = false;
+  emit("update");
+}
 
 async function loadVideos() {
   loading.value = true;
   error.value = "";
   try {
-    const response = await fetch("/api/" + account.id + "/videos");
+    const response = await fetch("/api/" + props.account.id + "/videos");
     if (!response.ok) {
       throw new Error("Request failed: " + response.status);
     }
@@ -41,21 +49,31 @@ async function removeVideo(video) {
   }
   loadVideos();
 }
+
+
 </script>
 
 
 <template>
   <div class="card">
+    <EditAccountForm
+    v-if="editing"
+    :account="account"
+    @saved="saved"
+    @cancel="editing = false"
+  />
+  <div v-else class="details">
     <p>{{ account.name}}</p>
-    <p> Platform: {{ account.platform }}</p>
+    <p>Platform: {{ account.platform }}</p>
     <p>Followers: {{ account.followers}}</p>
     <p>Video Count: {{ account.video_count }}</p>
     <p>Views: {{ account.views }}</p>
+  </div>
   <div class="actions">
+    <button @click="editing = true">Edit</button>
     <button @click="emit('remove')">Delete</button>
   </div>
   <NewVideoForm :account ="account" @add="loadVideos" />
-  <div class="videos">
   <p v-if="loading">Loading...</p>
   <p v-else-if="error" class="error">{{ error }}</p>
   <p v-else-if="videos.length === 0">No videos found.</p>
@@ -68,7 +86,6 @@ async function removeVideo(video) {
     />
   </div>
   </div>
-  </div>
 </template>
 
 <style scoped>
@@ -76,8 +93,8 @@ async function removeVideo(video) {
   display: flex;
   flex-direction: column;
   padding: 1.25rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: darkred;
+  border: 2px solid red;
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
@@ -95,25 +112,6 @@ async function removeVideo(video) {
 
 .card p {
   margin: 0;
-  color: var(--muted);
-}
-
-.card .status {
-  align-self: flex-start;
-  padding: 0.1rem 0.6rem;
-  border-radius: 999px;
-  background: #e3f1ec;
-  color: var(--primary);
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-
-.card.adopted .details {
-  opacity: 0.6;
-}
-
-.card.adopted .status {
-  background: #eceae6;
   color: var(--muted);
 }
 

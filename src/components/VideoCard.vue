@@ -21,9 +21,8 @@ const emit = defineEmits(["remove"])
   display: flex;
   flex-direction: column;
   padding: 1.25rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  background: #141414;
+  border: 1px solid grey;
   box-shadow: var(--shadow);
 }
 

@@ -7,13 +7,15 @@ defineProps({
 <template>
     <header>
         <h1>Content Manager</h1>
-        <p>Accounts Linked: {{ total }}</p>
     </header>
+    <p>Accounts Linked: {{ total }}</p>
 </template>
 
 <style scoped>
 header {
-  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: center;
+  margin-bottom: .5rem;
 }
 
 h1 {
@@ -21,6 +23,8 @@ h1 {
 }
 
 p {
-  margin: 0.25rem 0 0;
+  display: flex;
+  justify-content: center;
+  margin-top: .5rem;
   color: var(--muted);
 }</style>

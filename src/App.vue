@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed } from "vue";
+import { ref } from "vue";
 import AccountCard from "./components/AccountCard.vue";
 import AppHeader from "./components/AppHeader.vue";
 import NewAccountForm from "./components/NewAccountForm.vue";
@@ -56,6 +56,7 @@ async function removeAccount(account) {
         :key="account.id"
         :account="account"
         @remove="removeAccount(account)"
+        @update="loadAccounts"
       />
     </div>
 </template>

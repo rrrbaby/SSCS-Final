@@ -23,7 +23,7 @@ async function submit() {
   try {
     console.log("submit starting");
     
-    const response = await fetch("/api/videos/" + account.id, {
+    const response = await fetch("/api/videos/" + props.account.id, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(newVideo.value),
@@ -45,7 +45,8 @@ async function submit() {
 </script>
 <template>
 <form @submit.prevent="submit">
-    <label>Name <input v-model="newVideo.name" required /></label>
+<h3> Add Video:</h3>
+    <label>Name <input v-model="newVideo.name" /></label>
 
     <label>Platform
       <select v-model="newVideo.platform">
@@ -75,8 +76,8 @@ form {
   align-items: flex-end;
   gap: 1rem;
   padding: 1.25rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: #141414;
+  border: 1px solid grey;
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
