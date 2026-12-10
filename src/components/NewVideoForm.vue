@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from "vue";
+const props = defineProps(["account"])
 
 const newVideo = ref({
   name: "",
@@ -20,7 +21,9 @@ async function submit() {
   error.value = "";
   message.value = "";
   try {
-    const response = await fetch("/api/videos", {
+    console.log("submit starting");
+    
+    const response = await fetch("/api/videos/" + account.id, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(newVideo.value),

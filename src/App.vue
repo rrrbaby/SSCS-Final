@@ -3,7 +3,6 @@ import { ref, computed } from "vue";
 import AccountCard from "./components/AccountCard.vue";
 import AppHeader from "./components/AppHeader.vue";
 import NewAccountForm from "./components/NewAccountForm.vue";
-
 const accounts = ref([]);
 const loading = ref(false);
 const error = ref("");
@@ -39,7 +38,7 @@ async function removeAccount(account) {
     alert(data.error);
     return;
   }
-  loadVideos();
+  loadAccounts();
 }
 
 </script>
@@ -55,7 +54,7 @@ async function removeAccount(account) {
       <AccountCard
        v-for="account in accounts"
         :key="account.id"
-        :account-data="account"
+        :account="account"
         @remove="removeAccount(account)"
       />
     </div>

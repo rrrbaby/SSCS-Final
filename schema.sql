@@ -13,6 +13,7 @@ DROP TABLE IF EXISTS videos;
 
 CREATE TABLE videos (
   id INTEGER PRIMARY KEY,
+  account_id INTEGER NOT NULL,
   name TEXT NOT NULL,
   platform TEXT NOT NULL,
   views INT,

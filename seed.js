@@ -11,12 +11,12 @@ const insertAccount = db.prepare(
 );
 
 const insertVideo = db.prepare(
-    "INSERT INTO videos (name, platform, views, likes, comment_count) VALUES (?, ?, ?, ?, ?)"
+    "INSERT INTO videos (name, platform, views, likes, comment_count, account_id) VALUES (?, ?, ?, ?, ?, ?)"
 )
 
-insertAccount.run("YouTube", "Misconduct Productions", 1440, 81, 267912)
+const changes = insertAccount.run("YouTube", "Misconduct Productions", 1440, 81, 267912)
 
-insertVideo.run("Kicked Out of the Friend Group", "YouTube", 12690, 972, 92)
-insertVideo.run("DON'T SKIP THIS AD", "YouTube", 1331, 48, 14) 
+insertVideo.run("Kicked Out of the Friend Group", "YouTube", 12690, 972, 92, changes.lastInsertRowid)
+insertVideo.run("DON'T SKIP THIS AD", "YouTube", 1331, 48, 14, changes.lastInsertRowid) 
 
 console.log("Seeded content.");

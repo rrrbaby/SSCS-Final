@@ -67,6 +67,7 @@ async function submit() {
   </form>
   </template>
   <style scoped>
+  
 form {
   display: flex;
   flex-wrap: wrap;

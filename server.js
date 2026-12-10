@@ -23,24 +23,24 @@ function checkVideo (video) {
    }
    
 
-function checkAccount (account) {
+// function checkAccount (account) {
 
-   const allPlatforms = ["YouTube", "Instagram", "TikTok"];
-  if (!allPlatforms.includes(account.platform)) {
-    return "Platform must be YouTube, Instagram or TikTok";
-  }
+//    const allPlatforms = ["YouTube", "Instagram", "TikTok"];
+//   if (!allPlatforms.includes(account.platform)) {
+//     return "Platform must be YouTube, Instagram or TikTok";
+//   }
 
-  else if (!account.name?.trim()) {
-    res.status(400).json({ error: "Name is required" });
-    return;
-   }
+//   else if (!account.name?.trim()) {
+//     res.status(400).json({ error: "Name is required" });
+//     return;
+//    }
 
-   else if (!Number.isInteger(account.views) || !Number.isInteger(account.followers)) {
-    return "Views and followers must be integers";
-   }
+//    else if (!Number.isInteger(account.views) || !Number.isInteger(account.followers)) {
+//     return "Views and followers must be integers";
+//    }
    
-   return "Video data received successfully"
-}
+//    return "Account data received successfully"
+// }
 
 
 app.get("/", (req, res) => {
@@ -52,12 +52,36 @@ app.get("/api/videos", (req, res) => {
   res.json(videos);
 });
 
+app.get("/api/videos/:id", (req, res) => {
+  const id = Number(req.params.id);
+  console.log(id);
+  
+  const videos = db.prepare("SELECT * FROM videos WHERE id = ?").all(id);
+  res.json(videos);
+});
+
+app.get("/api/:account_id/videos", (req, res) => {
+  const id = Number(req.params.account_id);
+  console.log(id);
+  const videos = db.prepare("SELECT * FROM videos WHERE account_id = ?").all(id);
+  res.json(videos);
+});
+
+
 app.get("/api/accounts", (req, res) => {
   const accounts = db.prepare("SELECT * FROM accounts").all();
   res.json(accounts);
 })
 
-app.post("/api/videos", async (req, res) => {
+app.get("/api/accounts/:account_id", (req, res) => {
+  const id = Number(req.params.id)
+  const accounts = db.prepare("SELECT * FROM accounts WHERE id = ?").all(id);
+  res.json(accounts);
+})
+
+app.post("/api/videos/:account_id", async (req, res) => {
+  console.log("videos starting");
+  
    const video = req.body;
    const problem = checkVideo(video);
   if (problem) {
@@ -66,19 +90,21 @@ app.post("/api/videos", async (req, res) => {
   }
 
    db.prepare(
-    "INSERT INTO videos (name, platform, views, likes, comment_count) VALUES (?, ?, ?, ?, ?)"
-  ).run(video.name, video.platform, video.views, video.likes, video.comment_count);
+    "INSERT INTO videos (name, platform, views, likes, comment_count, account_id) VALUES (?, ?, ?, ?, ?, ?)"
+  ).run(video.name, video.platform, video.views, video.likes, video.comment_count, Number(req.params.account_id));
 
   res.status(201).json({ message: "Added " + video.name + "." });
 });
 
 app.post("/api/accounts", async (req, res) => {
+  console.log("accounts starting");
+  
    const account = req.body;
-   const problem = checkAccount(account);
-  if (problem) {
-    res.status(400).json({ error: problem });
-    return;
-  }
+  //  const problem = checkAccount(account);
+  //  if (problem) {
+  //   res.status(400).json({ error: problem });
+  //   return;
+  // }
 
    db.prepare(
     "INSERT INTO accounts (platform, name, followers, video_count, views) VALUES (?, ?, ?, ?, ?)"
